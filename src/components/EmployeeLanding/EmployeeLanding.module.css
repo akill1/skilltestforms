@@ -1,0 +1,98 @@
+/* components/EmployeeLanding/EmployeeLanding.module.css */
+.wrapper {
+  height: 100%;
+}
+
+.cardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 175px;
+  height: 243.43px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 16px;
+  border-width: 1px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* --- FIX 1: ---
+  These classes now *only* control the border style and color.
+  The font 'color' property has been removed.
+*/
+.cardPink {
+  /* 1. Set the border style to solid (required for border-image) */
+  border-style: solid;
+  border-color: tomato;
+  border-width: 2px;
+}
+
+.cardBlue {
+  border-color: #3b82ff; /* Keeping this border color from screenshot */
+  border-style: dashed;
+  border-width: 2px;
+}
+.cardGreen {
+  border-color: #48A924; /* Keeping this border color from screenshot */
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.iconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  gap: 4px;
+}
+
+/* --- FIX 2: ---
+  These NEW styles apply the font colors you requested 
+  directly to the text block inside each card.
+*/
+
+/* This applies the gradient font */
+.cardPink .cardText {
+  /* Set the gradient as the background */
+  background: linear-gradient(152.6deg, #FF2525 0%, #B10BE8 99.95%);
+  /* "Clip" the background to the text */
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* Make the text transparent so the background gradient shows through */
+  color: transparent;
+}
+
+/* This applies the solid blue font */
+.cardBlue .cardText {
+  color: #3425FF;
+}
+
+/* This applies the solid green font */
+.cardGreen .cardText {
+  color: #48A924;
+}
